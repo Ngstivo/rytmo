@@ -1,0 +1,9 @@
+{
+	"title": "Stan usług",
+	"api": "Serwer API",
+	"db": "Baza danych",
+	"ok": "Działa",
+	"bad": "Brak połączenia",
+	"retry": "Sprawdź ponownie",
+	"loading": "Sprawdzanie…"
+}

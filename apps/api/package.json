@@ -1,0 +1,17 @@
+{
+	"name": "api",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "wrangler deploy --dry-run --outdir dist",
+		"dev": "wrangler dev"
+	},
+	"dependencies": {
+		"hono": "^4",
+		"@rytmo/contracts": "workspace:*",
+		"@rytmo/database": "workspace:*"
+	},
+	"devDependencies": {
+		"wrangler": "^4"
+	}
+}

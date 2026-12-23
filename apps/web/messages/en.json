@@ -1,0 +1,9 @@
+{
+	"title": "Service status",
+	"api": "API server",
+	"db": "Database",
+	"ok": "Available",
+	"bad": "Unavailable",
+	"retry": "Check again",
+	"loading": "Checking…"
+}

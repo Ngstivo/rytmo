@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"strict": true,
+		"target": "ES2022",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"skipLibCheck": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"jsx": "react-jsx",
+		"isolatedModules": true
+	},
+	"include": ["apps/api/src/**/*.ts", "packages/**/*.ts", "tests/**/*.ts"]
+}

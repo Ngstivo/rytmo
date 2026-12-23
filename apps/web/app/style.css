@@ -1,0 +1,56 @@
+body {
+	background: #f3f7fa;
+	color: #10273d;
+	font: 1rem system-ui;
+	margin: 0;
+}
+main {
+	max-width: 38rem;
+	margin: 10vh auto;
+	padding: 1rem;
+}
+header,
+div {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+header {
+	font-weight: 800;
+	letter-spacing: 0.12em;
+}
+svg,
+a,
+.ok {
+	color: #006e65;
+}
+form,
+strong {
+	margin-left: auto;
+}
+button {
+	background: white;
+	border: 1px solid #cad7df;
+	padding: 0.6rem 1rem;
+	border-radius: 0.5rem;
+	cursor: pointer;
+}
+h1 {
+	margin-top: 3rem;
+}
+section {
+	background: white;
+	border: 1px solid #dfe7ed;
+	border-radius: 1rem;
+	margin-bottom: 1.5rem;
+}
+div {
+	padding: 1.3rem;
+	flex-wrap: wrap;
+}
+div + div {
+	border-top: 1px solid #dfe7ed;
+}
+.bad {
+	color: #913614;
+}

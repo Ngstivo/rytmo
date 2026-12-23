@@ -1,0 +1,22 @@
+{
+	"files": {
+		"includes": [
+			"**",
+			"!!**/.next",
+			"!!**/.tools",
+			"!!**/.wrangler",
+			"!!**/dist",
+			"!!**/migrations",
+			"!!**/next-env.d.ts"
+		]
+	},
+	"assist": {
+		"enabled": false
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended"
+		}
+	}
+}

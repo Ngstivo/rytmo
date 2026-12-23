@@ -1,0 +1,22 @@
+{
+	"name": "rytmo",
+	"private": true,
+	"packageManager": "pnpm@9.15.9",
+	"scripts": {
+		"format": "biome format --write .",
+		"check": "biome ci .",
+		"typecheck": "tsc --noEmit && pnpm --filter web exec tsc --noEmit",
+		"test": "tsx --test tests/*.test.ts",
+		"build": "pnpm --filter api build && pnpm --filter web build",
+		"db:generate": "pnpm --filter @rytmo/database exec drizzle-kit generate",
+		"db:check": "pnpm --filter @rytmo/database exec drizzle-kit check",
+		"db:migrate": "pnpm --filter @rytmo/database exec drizzle-kit migrate"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2",
+		"@types/node": "^22",
+		"tsx": "^4",
+		"typescript": "^5.9",
+		"@electric-sql/pglite": "latest"
+	}
+}

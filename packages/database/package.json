@@ -1,0 +1,15 @@
+{
+	"name": "@rytmo/database",
+	"private": true,
+	"type": "module",
+	"exports": "./index.ts",
+	"dependencies": {
+		"@neondatabase/serverless": "^1",
+		"drizzle-orm": "^0.45",
+		"@rytmo/contracts": "workspace:*"
+	},
+	"devDependencies": {
+		"drizzle-kit": "^0.31",
+		"pg": "^8"
+	}
+}
