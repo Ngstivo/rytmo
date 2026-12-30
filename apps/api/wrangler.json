@@ -7,6 +7,18 @@
 		"production": {
 			"name": "rytmo-production",
 			"workers_dev": false
+		},
+		"storage": {
+			"preview_urls": false,
+			"workers_dev": false,
+			"name": "rytmo-development",
+			"r2_buckets": [
+				{
+					"binding": "DOCUMENTS",
+					"bucket_name": "rytmo-development-documents"
+				}
+			]
 		}
-	}
+	},
+	"preview_urls": false
 }

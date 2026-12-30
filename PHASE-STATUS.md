@@ -10,4 +10,12 @@ Worker dry run and Next production build passed. Wrangler used the default devel
 
 ## Outstanding
 
-Remote CI, Neon HTTP transport and deployment are unverified. Configure separate database roles and environments per ENVIRONMENT-VARIABLES.md. No live migrations or deployments performed. Public probes need rate limits before rollout. No business or employee data is supported. Phase 1 must establish authentication, permissions, tenant isolation and audit logging before adding workforce operations. Production readiness remains blocked.
+Remote CI and production deployment remain unverified. Keep production credentials and databases separate per ENVIRONMENT-VARIABLES.md. Public probes need rate limits before rollout. No business or employee data is supported. Phase 1 must establish authentication, permissions, tenant isolation and audit logging before adding workforce operations. Production readiness remains blocked.
+
+## Hosted development verification
+
+Neon Free, AWS Frankfurt, project rytmo-development, branch development. The Drizzle migrator ran twice against the direct endpoint. The rytmo_probe login could read the foundation marker and had no insert, update or delete privileges on schema_capabilities. Neon HTTP query passed. The owner connection is not a Worker binding.
+
+Cloudflare Worker rytmo-development uses the encrypted DATABASE_URL binding. Deployment ae40560d-fc71-4864-b246-91bbe046839b was active at 100%. A private remote service binding returned GET /health 200 alive, /ready 200 ready and /ready/storage 503 UNAVAILABLE. Public routes and preview URLs remain disabled. The Next.js server needs an authorized network path before it can call this private Worker.
+
+R2 activation would permit metered overages, so the hosted bucket is intentionally absent. Local emulator round trip passed. Four automated tests, type checking, Biome checks and Worker bundling passed. No production changes.

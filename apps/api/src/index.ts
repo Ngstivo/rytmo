@@ -1,3 +1,4 @@
+import { storageReady, type PrivateBucket } from "./storage";
 import { Hono } from "hono";
 import { probe } from "@rytmo/database";
 import type { Status } from "@rytmo/contracts";
@@ -6,7 +7,7 @@ export function createApi(
 	log = (event: object) => console.log(JSON.stringify(event)),
 ) {
 	const app = new Hono<{
-		Bindings: { DATABASE_URL?: string };
+		Bindings: { DATABASE_URL?: string; DOCUMENTS?: PrivateBucket };
 		Variables: { requestId: string };
 	}>();
 	app.use("*", async (c, next) => {
@@ -18,7 +19,7 @@ export function createApi(
 		await next();
 		log({
 			requestId: id,
-			route: ["/health", "/ready"].includes(c.req.path)
+			route: ["/health", "/ready", "/ready/storage"].includes(c.req.path)
 				? c.req.path
 				: "unknown",
 			status: c.res.status,
@@ -46,6 +47,12 @@ export function createApi(
 	app.get("/ready", async (c) => {
 		const requestId = c.get("requestId");
 		if (!(await check(c.env?.DATABASE_URL).catch(() => false)))
+			return c.json({ error: { code: "UNAVAILABLE" }, requestId }, 503);
+		return c.json({ data: { status: "ready" }, requestId } satisfies Status);
+	});
+	app.get("/ready/storage", async (c) => {
+		const requestId = c.get("requestId");
+		if (!(await storageReady(c.env?.DOCUMENTS)))
 			return c.json({ error: { code: "UNAVAILABLE" }, requestId }, 503);
 		return c.json({ data: { status: "ready" }, requestId } satisfies Status);
 	});
