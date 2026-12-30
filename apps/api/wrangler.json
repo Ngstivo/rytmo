@@ -6,7 +6,8 @@
 	"env": {
 		"production": {
 			"name": "rytmo-production",
-			"workers_dev": false
+			"workers_dev": false,
+			"preview_urls": false
 		},
 		"storage": {
 			"preview_urls": false,
@@ -17,8 +18,17 @@
 					"binding": "DOCUMENTS",
 					"bucket_name": "rytmo-development-documents"
 				}
-			]
+			],
+			"vars": {
+				"APP_ORIGIN": "https://localhost:3000",
+				"TEST_INBOX": "synthetic-only"
+			}
 		}
 	},
-	"preview_urls": false
+	"preview_urls": false,
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		"APP_ORIGIN": "https://localhost:3000",
+		"TEST_INBOX": "synthetic-only"
+	}
 }

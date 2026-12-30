@@ -5,3 +5,5 @@ export const capabilities = pgTable("schema_capabilities", {
 		.defaultNow()
 		.notNull(),
 });
+export * from "./identity";
+export * from "./operations";

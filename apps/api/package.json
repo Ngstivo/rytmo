@@ -7,9 +7,13 @@
 		"dev": "wrangler dev"
 	},
 	"dependencies": {
-		"hono": "^4",
+		"@neondatabase/serverless": "^1",
 		"@rytmo/contracts": "workspace:*",
-		"@rytmo/database": "workspace:*"
+		"@rytmo/database": "workspace:*",
+		"better-auth": "^1.7.32",
+		"drizzle-orm": "0.45",
+		"hono": "^4",
+		"zod": "4"
 	},
 	"devDependencies": {
 		"wrangler": "^4"

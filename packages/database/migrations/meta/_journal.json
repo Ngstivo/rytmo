@@ -8,6 +8,41 @@
       "when": 1798047557537,
       "tag": "0000_ancient_starhawk",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798641794472,
+      "tag": "0001_striped_tattoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798641838262,
+      "tag": "0002_crazy_chamber",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798642431893,
+      "tag": "0003_faulty_mordo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798642723295,
+      "tag": "0004_polite_nitro",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798642897697,
+      "tag": "0005_busy_pandemic",
+      "breakpoints": true
     }
   ]
 }

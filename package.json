@@ -18,5 +18,10 @@
 		"tsx": "^4",
 		"typescript": "^5.9",
 		"@electric-sql/pglite": "latest"
+	},
+	"pnpm": {
+		"overrides": {
+			"@esbuild-kit/core-utils>esbuild": "0.25.12"
+		}
 	}
 }

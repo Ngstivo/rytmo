@@ -1,3 +1,5 @@
+import { workspace } from "./workspace";
+import type { Settings, Service } from "./identity";
 import { storageReady, type PrivateBucket } from "./storage";
 import { Hono } from "hono";
 import { probe } from "@rytmo/database";
@@ -5,9 +7,10 @@ import type { Status } from "@rytmo/contracts";
 export function createApi(
 	check = probe,
 	log = (event: object) => console.log(JSON.stringify(event)),
+	factory?: (s: Settings) => Service | null,
 ) {
 	const app = new Hono<{
-		Bindings: { DATABASE_URL?: string; DOCUMENTS?: PrivateBucket };
+		Bindings: Settings & { DATABASE_URL?: string; DOCUMENTS?: PrivateBucket };
 		Variables: { requestId: string };
 	}>();
 	app.use("*", async (c, next) => {
@@ -56,6 +59,7 @@ export function createApi(
 			return c.json({ error: { code: "UNAVAILABLE" }, requestId }, 503);
 		return c.json({ data: { status: "ready" }, requestId } satisfies Status);
 	});
+	app.route("/api", workspace(factory));
 	return app;
 }
 export default createApi();

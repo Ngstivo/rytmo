@@ -55,6 +55,9 @@ export default async function Page() {
 				</form>
 			</header>
 			<h1>{t("title")}</h1>
+			<p>
+				<a href="/workspace">{t("workspace")}</a>
+			</p>
 			<Suspense fallback={<p>{t("loading")}</p>}>
 				<Results />
 			</Suspense>
