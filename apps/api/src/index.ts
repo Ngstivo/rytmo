@@ -41,7 +41,7 @@ export function createApi(
 			404,
 		),
 	);
-	app.get("/health", (c) =>
+	app.on("GET", ["/health", "/api/health"], (c) =>
 		c.json({
 			data: { status: "alive" },
 			requestId: c.get("requestId"),
